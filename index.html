@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Expense Dashboard</div>
+
+    <label class="switch">
+        <input type="checkbox" onclick="toggleDark()">
+        <span class="slider"></span>
+    </label>
+</header>
+
+<div class="dashboard">
+
+    <div class="left">
+
+        <div class="card">
+            <h3>Add Transaction</h3>
+
+            <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <input type="text" id="desc" placeholder="Description">
+            <input type="number" id="amount" placeholder="Amount">
+
+            <select id="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Salary</option>
+                <option>Other</option>
+            </select>
+
+            <button onclick="addTransaction()">Add</button>
+        </div>
+
+        <div class="totals">
+            <div>Balance <span id="balance">₹0</span></div>
+            <div>Income <span id="income">₹0</span></div>
+            <div>Expense <span id="expense">₹0</span></div>
+        </div>
+
+        <div id="summary"></div>
+
+        <ul id="list"></ul>
+
+    </div>
+
+    <div class="right">
+        <div class="chart-card">
+            <canvas id="chart"></canvas>
+            <div id="centerTotal">₹0</div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
